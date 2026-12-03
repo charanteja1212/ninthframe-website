@@ -228,7 +228,7 @@ function setupReveals() {
 
   // Portfolio: clip reveal + gentle parallax inside
   $$('.film').forEach((film) => {
-    const media = $('.film-media', film), inner = $('.film-inner', film), info = $('.film-info', film);
+    const media = $('.film-media', film), inner = $('.film-inner', film), info = $('.film-info, .feature-info', film);
     gsap.fromTo(media, { clipPath: 'inset(16% 0% 0% 0% round 10px)' }, { clipPath: 'inset(0% 0% 0% 0% round 10px)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: once(film, 'top 88%') });
     gsap.from(inner, { scale: 1.18, duration: 1.8, ease: EASE, scrollTrigger: once(film, 'top 88%') });
     gsap.fromTo(inner, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: film, start: 'top bottom', end: 'bottom top', scrub: true } });
