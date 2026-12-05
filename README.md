@@ -1,7 +1,7 @@
 # Ninth Frame Studios — ninthframe.in
 
-Static site. `assets/js/app.js` is built from `src/main.js` (GSAP + ScrollTrigger, Lenis) with:
+Simple static site (no build step): `index.html`, `assets/css/site.css`, `assets/js/site.js`.
 
-    npx esbuild src/main.js --bundle --minify --format=esm --target=es2019 --outfile=assets/js/app.js
+Add a video: put `name.mp4` (720p, faststart) and `name.jpg` (poster) in `media/`, then add one line to the `VIDEOS` list at the top of `assets/js/site.js` with its category (`travel`, `food`, `stay`, `beauty`, `brand`).
 
-WhatsApp number: set `window.NF_CONFIG.whatsapp` in `index.html` (91 + 10 digits).
+Deploy: zip the site into `site.zip` on the `deploy` branch; Hostinger pulls it into `_release/` and extracts it.
