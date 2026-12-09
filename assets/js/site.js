@@ -36,7 +36,7 @@ var VIDEOS = [
   var strip = document.getElementById('strip');
   if (strip) {
     var tall = VIDEOS.filter(function (v) { return !v.wide; }).slice(0, 8);
-    var imgs = tall.concat(tall).map(function (v) { return '<img src="reel/' + v.id + '.jpg" alt="" loading="lazy">'; }).join('');
+    var imgs = tall.concat(tall).map(function (v) { return '<img src="media/' + v.id + '.jpg" alt="" loading="lazy">'; }).join('');
     strip.innerHTML = imgs;
   }
 
@@ -54,7 +54,7 @@ var VIDEOS = [
     wall.innerHTML = VIDEOS.map(function (v, i) {
       if (cat !== 'all' && v.cat !== cat) return '';
       return '<button class="card' + (v.wide ? ' wide' : '') + '" data-i="' + i + '" style="animation-delay:' + (i % 10) * 45 + 'ms" aria-label="Play ' + esc(v.title) + '">' +
-        '<img src="reel/' + v.id + '.jpg" alt="" loading="lazy">' +
+        '<img src="media/' + v.id + '.jpg" alt="" loading="lazy">' +
         (v.isNew ? '<span class="new">NEW</span>' : (v.badge ? '<span class="badge">' + esc(v.badge) + '</span>' : '')) +
         '<span class="dur">' + esc(v.dur) + '</span><span class="vfh"></span>' +
         '<span class="pl"><svg><use href="#play"/></svg></span>' +
@@ -71,7 +71,7 @@ var VIDEOS = [
     stopPreview();
     var v = VIDEOS[+card.dataset.i], el = document.createElement('video');
     el.muted = true; el.loop = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.preload = 'auto';
-    el.src = 'reel/' + v.id + '.mp4#t=1';
+    el.src = 'media/' + v.id + '.mp4#t=1';
     card.insertBefore(el, card.children[1]);
     var p = el.play(); if (p && p.then) p.then(function () { card.classList.add('playing'); }).catch(function () {});
     live = card;
@@ -108,7 +108,7 @@ var VIDEOS = [
   var hero = document.getElementById('hero-video');
   function open(v) {
     stopPreview(); if (hero) hero.pause();
-    pv.src = 'reel/' + v.id + '.mp4'; pv.poster = 'reel/' + v.id + '.jpg';
+    pv.src = 'media/' + v.id + '.mp4'; pv.poster = 'media/' + v.id + '.jpg';
     document.getElementById('p-title').textContent = v.title;
     document.getElementById('p-client').textContent = v.client;
     document.getElementById('p-langs').textContent = v.langs.join(' · ') + ' · ' + v.dur;
