@@ -197,6 +197,9 @@ svg{width:1em;height:1em;flex:none}
 .ticket.hot{background:var(--red);color:#fff}
 .t-top{display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.14em;padding-bottom:22px;margin-bottom:24px;border-bottom:2px dashed currentColor;opacity:.8}
 .ticket h3{font-size:22px;font-weight:700}
+.save{align-self:flex-start;display:inline-block;margin:12px 0 0;font:700 11px var(--mono);letter-spacing:.12em;padding:5px 10px;border-radius:999px;background:var(--red);color:#fff}
+.ticket.hot .save{background:var(--ink)}
+.per{margin:-10px 0 18px;font-size:14px;font-weight:600;opacity:.75}
 .price{margin:10px 0 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price b{font:800 clamp(40px,4vw,54px) var(--disp);letter-spacing:-.03em}
 .price s{font:500 18px var(--sans);opacity:.55}
