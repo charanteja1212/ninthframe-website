@@ -201,9 +201,10 @@ svg{width:1em;height:1em;flex:none}
 .ticket.hot .save{background:var(--ink)}
 .per{margin:-10px 0 18px;font-size:14px;font-weight:600;opacity:.75}
 .price{margin:10px 0 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.price b{font:800 clamp(40px,4vw,54px) var(--disp);letter-spacing:-.03em}
+.price b{font:800 clamp(38px,3.5vw,50px) var(--disp);letter-spacing:-.03em}
 .price s{font:500 18px var(--sans);opacity:.55}
 .price small{font-size:16px;opacity:.7}
+.price .pm{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
 .ticket ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;font-size:15px}
 .ticket li{display:flex;gap:10px}
 .ticket li::before{content:"";width:12px;height:12px;flex:none;margin-top:6px;border:2px solid currentColor;border-right:0;border-bottom:0}
@@ -212,6 +213,17 @@ svg{width:1em;height:1em;flex:none}
 .ticket:not(.hot) .btn-line:hover{border-color:var(--red);background:var(--red);color:#fff}
 .ticket.hot .btn-red{background:var(--ink)}
 .ticket.hot .btn-red:hover{background:#000}
+.addon{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;background:var(--ink-3);border:2px dashed var(--line);border-radius:18px;padding:26px 28px}
+@media(max-width:960px){.addon{grid-template-columns:1fr;max-width:520px;gap:10px}}
+.a-tag{margin:0;font:500 11px var(--mono);letter-spacing:.14em;color:var(--red-2)}
+.addon h3{font-size:22px;font-weight:700;margin-top:10px}
+.addon .price{margin:10px 0 8px}
+.a-note{margin:0;font-size:14px;color:var(--mut)}
+.addon ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px;font-size:15px}
+.addon li{display:flex;gap:10px}
+.addon li::before{content:"";width:12px;height:12px;flex:none;margin-top:6px;border:2px solid var(--red);border-right:0;border-bottom:0}
+.a-not{margin:0 0 18px;font-size:13.5px;color:var(--mut)}
+.addon .btn{white-space:normal;text-align:center}
 
 /* ninth frame */
 .ninth{display:grid;place-items:center;text-align:center;min-height:90svh}
