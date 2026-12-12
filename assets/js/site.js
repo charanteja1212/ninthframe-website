@@ -1,6 +1,6 @@
 /* Ninth Frame Studios — site script.
    To add a video: put name.mp4 (720p, faststart) + name.jpg (poster) in /media and add one line below.
-   cat: stay | travel | food | beauty | brand   ·   wide: true for 16:9 films   ·   isNew: shows a NEW tag */
+   cat: stay | travel | food | school | beauty | brand   ·   wide: true for 16:9 films   ·   isNew: shows a NEW tag */
 var VIDEOS = [
   { id: 'tripva-meme',      cat: 'travel', title: 'Telugu meme ad — "Ticket book chesava?"', client: 'Tripva · Bus booking app', langs: ['Telugu', 'English subs'], dur: '0:45', isNew: true },
   { id: 'ssb-liquid-glass', cat: 'stay',   title: 'PG ad — liquid-glass look',            client: 'Sri SSB Luxury PG, Hyderabad', langs: ['Music + text'], dur: '0:30', isNew: true },
@@ -12,6 +12,10 @@ var VIDEOS = [
   { id: 'ssb-telugu-v10',   cat: 'stay',   title: 'PG ad — rooms, food & facilities',      client: 'Sri SSB Luxury PG, Hyderabad', langs: ['Telugu'], dur: '1:00', isNew: true },
   { id: 'ssb-hindi-v2',     cat: 'stay',   title: 'PG ad — "Ab bas!"',                     client: 'Sri SSB Luxury PG, Hyderabad', langs: ['Hindi', 'English subs'], dur: '1:00', isNew: true },
   { id: 'biryani-demo',     cat: 'food',   title: 'Biryani teaser',                        client: 'Restaurant demo', langs: ['Music + text'], dur: '0:15', badge: 'Demo', isNew: true },
+  { id: 'little-ville-promo',     cat: 'school', wide: true, title: 'Preschool promo film — learning & field trips', client: 'Little Ville Preschool, Saroornagar', langs: ['Telugu', 'English subs'], dur: '1:03', isNew: true },
+  { id: 'little-ville-reel',      cat: 'school', title: 'Preschool reel — the first day',          client: 'Little Ville Preschool, Saroornagar', langs: ['Telugu', 'English subs'], dur: '0:45', isNew: true },
+  { id: 'little-ville-fieldtrip', cat: 'school', title: 'Field trip reel — crayon-drawing style',  client: 'Little Ville Preschool, Saroornagar', langs: ['Telugu', 'English subs'], dur: '0:45', isNew: true },
+  { id: 'little-ville-compare',   cat: 'school', title: 'Why choose this preschool — 3D toy blocks', client: 'Little Ville Preschool, Saroornagar', langs: ['Telugu', 'English subs'], dur: '0:51', isNew: true },
   { id: 'tripva-hi',        cat: 'travel', title: 'Bus booking app ad — 3D route map',     client: 'Tripva · Bus booking app', langs: ['Hindi', 'English captions'], dur: '0:30', badge: 'Sample' },
   { id: 'tripva-en',        cat: 'travel', title: 'App launch ad — book in 3 taps',        client: 'Tripva · Bus booking app', langs: ['English'], dur: '0:30', badge: 'Sample' },
   { id: 'biryani-reel',     cat: 'food',   title: 'Restaurant reel — dum biryani',         client: 'Halal Dum Biryani, Addanki', langs: ['Telugu'], dur: '1:00', badge: 'Sample' },
