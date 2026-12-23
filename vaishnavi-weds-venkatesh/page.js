@@ -86,7 +86,9 @@ const cloth={N:21,M:20,ready:false,loose:false,lift:1};
    if(!cloth.ready)return;gl.uniform2f(ur,W,H*.69);gl.uniform1f(uo,H*.31);gl.uniform1f(ul,cloth.lift);
    gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.bufferSubData(gl.ARRAY_BUFFER,0,P);gl.bindBuffer(gl.ARRAY_BUFFER,bn);gl.bufferSubData(gl.ARRAY_BUFFER,0,Nn);
    gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)};
- }else{cloth.size=()=>{};cloth.draw=()=>{}}
+ }else{const g=c.getContext('2d'),im=new Image();im.src='a/cloth.webp';cloth.size=()=>{c.width=W*CD;c.height=H*.69*CD};
+  cloth.draw=()=>{g.setTransform(CD,0,0,CD,0,0);g.clearRect(0,0,W,H);if(!im.complete||!im.naturalWidth||!box)return;const n=40,sw=im.naturalWidth/n,w=box.w/n,t=now/1000;
+   for(let i=0;i<n;i++){const f=cloth.loose?Math.max(0,(now-cloth.rel)/1000-i/n*.45):0,y=box.y0-H*.31-cloth.lift+f*f*H*1.1+Math.abs(Math.sin(i/n*PI*5))*box.h*.02,s=Math.sin(i*.55+t*1.2);g.drawImage(im,i*sw,0,sw,im.naturalHeight,box.x0+i*w,y,w+.7,box.h+s*box.h*.012);g.fillStyle=s>0?`rgba(255,235,170,${s*.10})`:`rgba(50,10,0,${-s*.20})`;g.fillRect(box.x0+i*w,y,w+.7,box.h+s*box.h*.012)}}}
 }
 
 /* ---------- the sky over Hyderabad, looking east, 23 to 24 December 2026 ---------- */
@@ -215,7 +217,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){mus.pause(
 
 /* ---------- the opening: an ink drawing on bare cloth; every touch bleeds real colour into it ---------- */
 const keep=[];let t0=1e12,wet=0,flood=0,lastB=0;const blooms=[],drops=[];
-const pc=$('paint'),pg=pc.getContext('webgl',{alpha:true,antialias:false}),ink={};let pu=null,ptex=null,inkOK=false;
+const pc=$('paint'),pg=pc.getContext('webgl',{alpha:true,antialias:false}),ink={};const p2=pg?null:pc.getContext('2d');let pu=null,ptex=null,inkOK=false,base2=null;
 if(pg){const g=pg,sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o},pr=g.createProgram();
  g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}'));
  g.attachShader(pr,sh(g.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform vec2 r;uniform float d;uniform vec3 b[16];uniform sampler2D k,z;
@@ -237,24 +239,29 @@ if(pg){const g=pg,sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.com
  g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,N,N,0,g.RGBA,g.UNSIGNED_BYTE,px);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
  ptex=g.createTexture()}
 function inkCloth(){                                      // the same view as the first scene, but only its lines
- if(!pg||!ink.t||!ink.c||opened)return;const s=Math.min(devicePixelRatio||1,1.75),c=document.createElement('canvas');c.width=W*s;c.height=H*s;const g=c.getContext('2d');g.scale(s,s);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ if(!(pg||p2)||!ink.t||!ink.c||opened)return;const s=Math.min(devicePixelRatio||1,1.75),c=document.createElement('canvas');c.width=W*s;c.height=H*s;const g=c.getContext('2d');g.scale(s,s);g.fillStyle='#fff';g.fillRect(0,0,W,H);
  const mr=$('moon').getBoundingClientRect();g.strokeStyle='#333';g.lineWidth=2;g.beginPath();g.arc(mr.x+mr.width/2,mr.y+mr.height/2,mr.width/2,0,TAU);g.stroke();g.lineWidth=1.2;g.beginPath();g.arc(mr.x+mr.width/2,mr.y+mr.height/2,mr.width/2+7,0,TAU);g.stroke();
  g.globalCompositeOperation='multiply';const x=(W-wd.ww)/2;for(const k of [-1,0,1]){if(k&&wd.ww>=W)continue;g.save();g.translate(x+k*wd.ww+(k?wd.ww:0),wd.top);if(k)g.scale(-1,1);g.drawImage(ink.t,0,0,wd.ww,wd.hh);g.restore()}
  g.globalCompositeOperation='source-over';const ch=wd.hh*.15,cw=ch*ink.c.naturalWidth/ink.c.naturalHeight,cx=W/2-cw/2,cy=wd.top+wd.hh*.615-ch;
  const m=document.createElement('canvas');m.width=cw*s;m.height=ch*s;const mc=m.getContext('2d');mc.drawImage(ink.f,0,0,m.width,m.height);mc.globalCompositeOperation='source-in';mc.fillStyle='#fff';mc.fillRect(0,0,m.width,m.height);g.drawImage(m,cx,cy,cw,ch);g.filter='brightness(0)';g.drawImage(ink.c,cx,cy,cw,ch);
+ if(p2){pc.width=c.width;pc.height=c.height;base2=document.createElement('canvas');base2.width=c.width;base2.height=c.height;const b=base2.getContext('2d');b.fillStyle='#ece2c8';b.fillRect(0,0,c.width,c.height);b.globalCompositeOperation='multiply';b.globalAlpha=.8;b.drawImage(c,0,0);if(!inkOK){inkOK=true;ink.at=now}$('gate').classList.add('wetbg');return}
  pc.width=W*Math.min(s,1.5);pc.height=H*Math.min(s,1.5);const q=pg;q.viewport(0,0,pc.width,pc.height);q.activeTexture(q.TEXTURE0);q.bindTexture(q.TEXTURE_2D,ptex);q.texImage2D(q.TEXTURE_2D,0,q.RGBA,q.RGBA,q.UNSIGNED_BYTE,c);
  for(const [a,b] of [[q.TEXTURE_MIN_FILTER,q.LINEAR],[q.TEXTURE_WRAP_S,q.CLAMP_TO_EDGE],[q.TEXTURE_WRAP_T,q.CLAMP_TO_EDGE]])q.texParameteri(q.TEXTURE_2D,a,b);q.uniform2f(pu.r,W,H);if(!inkOK){inkOK=true;ink.at=now}$('gate').classList.add('wetbg')}
 const bv=new Float32Array(48);
 function drawPaint(ms){if(opened||!inkOK)return;
  for(let i=0;i<16;i++){const b=blooms[i],a=b?(ms-b.t)/1000:0;bv[i*3]=b?b.x:0;bv[i*3+1]=b?b.y:0;bv[i*3+2]=b&&a>0?b.m*(1-Math.exp(-a*b.k)):0}
- pg.uniform3fv(pu.b,bv);pg.uniform1f(pu.d,(ms-ink.at)/1000*.62);pg.drawArrays(pg.TRIANGLES,0,3);
+ if(p2){const g=p2,s=pc.width/W;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,pc.width,pc.height);g.drawImage(base2,0,0);g.setTransform(s,0,0,s,0,0);
+  const lobes=(i,k,fn)=>{const x=bv[i*3],y=bv[i*3+1],q=bv[i*3+2]*k;if(q<=2)return;for(let a=0;a<9;a++){const an=a*.698+i,d=q*(.34+.16*Math.sin(a*2.7+i*1.9));fn(x+Math.cos(an)*d,y+Math.sin(an)*d,q*(.56+.12*Math.sin(a*3.3+i)))}};
+  const DY=['#f5b81c','#c21f2e','#0d6c70'];g.globalCompositeOperation='multiply';g.globalAlpha=.55;for(let i=0;i<blooms.length;i++)lobes(i,1.16,(x,y,q)=>{g.fillStyle=DY[(i+(x|0))%3];g.beginPath();g.arc(x,y,q,0,TAU);g.fill()});
+  g.globalCompositeOperation='destination-out';g.globalAlpha=1;for(let i=0;i<blooms.length;i++)lobes(i,1,(x,y,q)=>{const e=g.createRadialGradient(x,y,q*.72,x,y,q);e.addColorStop(0,'#000');e.addColorStop(1,'#0000');g.fillStyle=e;g.beginPath();g.arc(x,y,q,0,TAU);g.fill()})}
+ else{pg.uniform3fv(pu.b,bv);pg.uniform1f(pu.d,(ms-ink.at)/1000*.62);pg.drawArrays(pg.TRIANGLES,0,3)}
  // the pen sketches by itself until someone takes it
  const s=(ms-ink.at)/1000;let x,y;if(wet&&px.x>-900){x=px.x;y=px.y}else{const u=s*.9;x=W/2+Math.sin(u)*W*.26+Math.sin(u*3.1)*14;y=H*.70+Math.cos(u*1.7)*H*.09}
  pen.x=mix(pen.x??x,x,wet?.35:.12);pen.y=mix(pen.y??y,y,wet?.35:.12);tf($('pen'),`translate(${pen.x.toFixed(1)}px,${(pen.y).toFixed(1)}px) translate(-3%,-97%) rotate(${(Math.sin(s*7)*2.5).toFixed(2)}deg)`);
  if(wet&&!flood&&(ms-wet>3200||blooms.length>=10)){flood=ms;const m=Math.hypot(W,H);[[.5,.78],[.12,.45],[.88,.40],[.5,.12],[.2,.95]].forEach(([a,b],i)=>blooms.push({x:a*W,y:b*H,t:ms+i*170,m:m*.95,k:.85}));if(son){mel.currentTime=0;mel.volume=.9;mel.play().catch(()=>{})}}
  if(flood&&ms-flood>1900)finish()}
 const pen={};
-function paint(x,y){if(opened||$('open').disabled)return;musicOn();if(!pg||!inkOK){finish();return}if(!wet){wet=now;$('gate').classList.add('wet')}
+function paint(x,y){if(opened||$('open').disabled)return;musicOn();if(!inkOK){finish();return}if(!wet){wet=now;$('gate').classList.add('wet')}
  if(blooms.length<10&&!flood&&now-lastB>130){lastB=now;blooms.push({x,y,t:now,m:Math.min(W,H)*(.26+R()*.12),k:1.5});if(!calm)for(let i=0;i<9;i++){const a=R()*TAU,v=2+R()*5;drops.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:2+R()*4.5,l:1,c:['#f5b81c','#c21f2e','#0d6c70','#e8879a','#5d9c3f'][R()*5|0]})}}}
 function drawDrops(){const c=fg;for(let i=drops.length;i--;){const d=drops[i];d.l-=.022;if(d.l<=0){drops.splice(i,1);continue}d.vy+=.16;d.x+=d.vx;d.y+=d.vy;c.globalAlpha=Math.min(1,d.l*2);c.fillStyle=d.c;c.beginPath();c.arc(d.x,d.y,d.r,0,TAU);c.fill()}c.globalAlpha=1}
 function finish(){if(opened)return;opened=true;t0=now;body.classList.add('in');body.classList.remove('shut');$('gate').remove();torY=-140;burst(40,W/2,H*.5,1.1);const x=pg&&pg.getExtension('WEBGL_lose_context');if(x)x.loseContext()}
